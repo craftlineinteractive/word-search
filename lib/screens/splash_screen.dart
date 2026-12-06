@@ -5,7 +5,6 @@ import '../services/iap_manager.dart';
 import '../services/sound_manager.dart';
 import '../services/theme_manager.dart';
 import '../widgets/ambient_particles_overlay.dart';
-import '../widgets/craftline_branding.dart';
 import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -19,8 +18,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   late final AnimationController _animController;
   late final Animation<double> _iconScaleAnim;
   late final Animation<double> _iconFadeAnim;
-  late final Animation<double> _logoZoomAnim;
-  late final Animation<double> _logoFadeAnim;
 
   @override
   void initState() {
@@ -42,21 +39,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       CurvedAnimation(
         parent: _animController,
         curve: const Interval(0.0, 0.45, curve: Curves.easeOut),
-      ),
-    );
-
-    // Bottom Craftline Logo: Small to zoom-in animation
-    _logoZoomAnim = Tween<double>(begin: 0.55, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animController,
-        curve: const Interval(0.20, 0.90, curve: Curves.easeOutBack),
-      ),
-    );
-
-    _logoFadeAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animController,
-        curve: const Interval(0.15, 0.60, curve: Curves.easeIn),
       ),
     );
 
@@ -163,7 +145,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(28),
                           child: Image.asset(
-                            'assets/images/word_search_icon.png',
+                            'assets/images/wordsearch_icon.png',
                             fit: BoxFit.cover,
                             errorBuilder: (ctx, err, stack) => Container(
                               color: const Color(0xFFFFB300),
@@ -225,23 +207,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     ),
                   ),
 
-                  const Spacer(flex: 4),
-
-                  // 4. Bottom Small Animated Craftline Interactive Company Logo
-                  FadeTransition(
-                    opacity: _logoFadeAnim,
-                    child: ScaleTransition(
-                      scale: _logoZoomAnim,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                        child: const CraftlineLogo(
-                          width: 156,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
+                  const Spacer(flex: 3),
                 ],
               ),
             ),

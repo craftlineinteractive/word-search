@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/chapter.dart';
 import '../models/puzzle_level.dart';
 import '../models/user_progress.dart';
+import '../services/ad_manager.dart';
 import '../services/daily_puzzle_service.dart';
 import '../services/level_repository.dart';
 import '../services/sound_manager.dart';
@@ -143,13 +144,18 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     }
 
     if (_nextChapter != null && _nextLevel != null) {
-      await Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => GameplayScreen(chapter: _nextChapter!, level: _nextLevel!),
-        ),
+      AdManager.instance.showInterstitialNowIfReady(
+        onAdClosed: () async {
+          if (!mounted) return;
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => GameplayScreen(chapter: _nextChapter!, level: _nextLevel!),
+            ),
+          );
+          _loadProgress();
+        },
       );
-      _loadProgress();
     }
   }
 
@@ -159,13 +165,18 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     final dailyChapter = DailyPuzzleService.getDailyChapter();
 
     if (mounted) {
-      await Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => GameplayScreen(chapter: dailyChapter, level: dailyLevel),
-        ),
+      AdManager.instance.showInterstitialNowIfReady(
+        onAdClosed: () async {
+          if (!mounted) return;
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => GameplayScreen(chapter: dailyChapter, level: dailyLevel),
+            ),
+          );
+          _loadProgress();
+        },
       );
-      _loadProgress();
     }
   }
 

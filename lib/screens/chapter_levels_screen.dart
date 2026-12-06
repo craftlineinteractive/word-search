@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/chapter.dart';
 import '../models/puzzle_level.dart';
 import '../models/user_progress.dart';
+import '../services/ad_manager.dart';
 import '../services/sound_manager.dart';
 import '../theme/world_theme.dart';
 import '../widgets/ambient_particles_overlay.dart';
@@ -63,17 +64,21 @@ class _ChapterLevelsScreenState extends State<ChapterLevelsScreen> {
     await _userProgress.save();
     if (!mounted) return;
 
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => GameplayScreen(
-          chapter: widget.chapter,
-          level: level,
-        ),
-      ),
+    AdManager.instance.showInterstitialNowIfReady(
+      onAdClosed: () async {
+        if (!mounted) return;
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => GameplayScreen(
+              chapter: widget.chapter,
+              level: level,
+            ),
+          ),
+        );
+        _loadProgress();
+      },
     );
-
-    _loadProgress();
   }
 
   @override

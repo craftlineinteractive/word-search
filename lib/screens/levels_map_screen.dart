@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../models/user_progress.dart';
+import '../services/ad_manager.dart';
 import '../services/daily_puzzle_service.dart';
 import '../services/level_repository.dart';
 import '../services/sound_manager.dart';
@@ -114,13 +115,18 @@ class _LevelsMapScreenState extends State<LevelsMapScreen> {
     final chapter = await LevelRepository.loadChapter(chapterMeta.jsonFile);
 
     if (mounted) {
-      await Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => ChapterLevelsScreen(chapter: chapter),
-        ),
+      AdManager.instance.showInterstitialNowIfReady(
+        onAdClosed: () async {
+          if (!mounted) return;
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => ChapterLevelsScreen(chapter: chapter),
+            ),
+          );
+          _loadProgress();
+        },
       );
-      _loadProgress();
     }
   }
 
@@ -650,16 +656,21 @@ class _LevelsMapScreenState extends State<LevelsMapScreen> {
                   final dailyLevel = await DailyPuzzleService.getDailyPuzzle();
                   final dailyChapter = DailyPuzzleService.getDailyChapter();
                   if (mounted) {
-                    await Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => GameplayScreen(
-                          chapter: dailyChapter,
-                          level: dailyLevel,
-                        ),
-                      ),
+                    AdManager.instance.showInterstitialNowIfReady(
+                      onAdClosed: () async {
+                        if (!mounted) return;
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => GameplayScreen(
+                              chapter: dailyChapter,
+                              level: dailyLevel,
+                            ),
+                          ),
+                        );
+                        _loadProgress();
+                      },
                     );
-                    _loadProgress();
                   }
                 },
               ),

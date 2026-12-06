@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_search/main.dart';
-import 'package:word_search/widgets/craftline_branding.dart';
+import 'package:word_search/screens/splash_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -10,14 +10,15 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('WordPuzzleApp smoke test renders SplashScreen and CraftlineLogo', (WidgetTester tester) async {
+  testWidgets('WordPuzzleApp smoke test renders SplashScreen', (WidgetTester tester) async {
     // Build our app and trigger an initial frame.
     await tester.pumpWidget(const WordPuzzleApp());
     await tester.pump();
 
-    // Verify that title and Craftline branding logo render immediately on splash
+    // Verify that SplashScreen and game title render immediately on splash
+    expect(find.byType(SplashScreen), findsOneWidget);
     expect(find.text('WORD SEARCH'), findsWidgets);
-    expect(find.byType(CraftlineLogo), findsOneWidget);
+    expect(find.text('ENCHANTED WORLDS'), findsOneWidget);
   });
 }
 

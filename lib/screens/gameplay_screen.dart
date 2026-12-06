@@ -1006,13 +1006,16 @@ class _GameplayScreenState extends State<GameplayScreen> {
                   height: 50,
                   onPressed: () {
                     Navigator.pop(ctx);
-                    if (isDaily) {
-                      Navigator.pop(context);
-                    } else {
-                      AdManager.instance.showInterstitialIfEligible(
-                        onAdClosed: () => _loadNextLevel(),
-                      );
-                    }
+                    AdManager.instance.showInterstitialIfEligible(
+                      onAdClosed: () {
+                        if (!mounted) return;
+                        if (isDaily) {
+                          Navigator.pop(context);
+                        } else {
+                          _loadNextLevel();
+                        }
+                      },
+                    );
                   },
                 ),
               ],
